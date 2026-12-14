@@ -22,7 +22,7 @@ Provides high-performance `ffgrep` and `fffind` tools that prioritize active, mo
 pig install git:github.com/owner888/pig-fff
 ```
 
-Once installed, `ffgrep` and `fffind` will be automatically registered into pig.
+Requires pig 2.0.68 or later. Once installed, `ffgrep` and `fffind` are automatically registered.
 
 ## Tools
 

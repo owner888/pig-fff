@@ -22,7 +22,7 @@
 pig install git:github.com/owner888/pig-fff
 ```
 
-安装完成后，pig 将自动注册 `ffgrep` 与 `fffind` 工具。
+需要 pig 2.0.68 或更高版本。安装完成后，pig 将自动注册 `ffgrep` 与 `fffind` 工具。
 
 ## 工具列表
 

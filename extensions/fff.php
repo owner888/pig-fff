@@ -85,8 +85,6 @@ return static function (ExtensionApi $pig): void {
         execute: static function (
             string $id,
             array $params,
-            ?Closure $onUpdate,
-            ExtensionContext $ctx,
             ?AbortSignal $signal,
         ) use ($grepEngine): AgentToolResult {
             $signal?->throwIfAborted();
@@ -133,8 +131,6 @@ return static function (ExtensionApi $pig): void {
         execute: static function (
             string $id,
             array $params,
-            ?Closure $onUpdate,
-            ExtensionContext $ctx,
             ?AbortSignal $signal,
         ) use ($findEngine): AgentToolResult {
             $signal?->throwIfAborted();
@@ -155,9 +151,9 @@ return static function (ExtensionApi $pig): void {
     ));
 
     // 3. Command: /fff-status
-    $pig->registerCommand(
-        'fff-status',
-        static function (string $args, ExtensionContext $ctx) use ($git, $frecency): void {
+    $pig->registerCommand('fff-status', [
+        'description' => 'Display pig-fff search engine diagnostics, git boost status and frecency memory',
+        'handler' => static function (string $args, ExtensionContext $ctx) use ($git, $frecency): void {
             $git->refresh();
             $changes = $git->allChanges();
             $repo = $git->isGitRepository() ? 'Yes' : 'No';
@@ -198,8 +194,7 @@ return static function (ExtensionApi $pig): void {
                 echo $info, "\n";
             }
         },
-        description: 'Display pig-fff search engine diagnostics, git boost status and frecency memory',
-    );
+    ]);
 
     // 4. Hook: Auto-boost files directly read, edited, or written by the agent
     $pig->on('tool_result', static function ($event) use ($frecency, $cwd): void {
